@@ -64,6 +64,43 @@ deleting it. Without a key, add the same URL here and sign in with OAuth.
 Paperclip usage counts against Paperclip's own rate limits, not Kady's spend
 cap. New chat tabs pick up the connector.
 
+**Floo.** [Floo](https://getfloo.com) lets an agent build and run production
+web apps: hosting, Postgres, auth, scheduled jobs and storage, managed through
+MCP. Its remote MCP server exposes 40 tools for creating and deploying apps,
+managing their data, secrets and scheduled jobs, and reading their logs, so
+Kady can ship a research tool or dashboard to a live URL instead of leaving it
+as a local script. Add it under **Settings → Connectors → Add server** as a
+**Remote HTTP** server for **This project** or **All projects**:
+
+- **Name:** `floo`
+- **URL:** `https://api.getfloo.com/mcp`
+- **Description:** Floo - build and run production web apps with your agent:
+  hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.
+- **Authentication:** sign in with OAuth (save, check status and choose
+  **Sign in**), or choose **Bearer token** and use a Floo API key from your
+  Floo account.
+
+To add it by editing `mcp.json` directly, reference the key from the host
+environment as `FLOO_KEY` so the key itself is never written to the file, the
+same pattern Paperclip uses:
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "description": "Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+Use **Test connection** before saving. Floo usage is billed by Floo, not
+against Kady's spend cap. New chat tabs pick up the connector. See the
+[Floo MCP guide](https://getfloo.com/docs/guides/mcp) for the full tool list.
+Floo offers a 7-day free trial.
+
 ## Tool exposure
 
 | Setting | How tools are called |
